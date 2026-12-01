@@ -27,6 +27,11 @@ featured_work:
     - value: "96.6%"
       label: independent audit agreement
 
+experience_links:
+  GitHub:
+    label: How we built Copilot’s code review tiers
+    url: https://blog.github.com/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/
+
 announcements:
   enabled: true
   scrollable: true
