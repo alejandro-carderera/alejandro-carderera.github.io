@@ -82,6 +82,43 @@ layout: default
     <h2 class="mt-3">Professional Experience</h2>
     {% include experience.liquid limit=4 %}
 
+    {% assign public_works = site.news | where_exp: 'item', 'item.public_work' | sort: 'date' | reverse %}
+    {% if public_works.size > 0 %}
+      <hr class="section-divider">
+      <section aria-labelledby="writing-and-talks">
+        <h2 id="writing-and-talks" class="mt-3">Writing &amp; talks</h2>
+        <ul class="writing-talks" role="list">
+          {% for item in public_works %}
+            {% assign work = item.public_work %}
+            <li>
+              <a href="{{ work.url | escape }}">{{ work.title | escape }}</a>
+              <p class="writing-talks__meta">
+                {{ work.venue | escape }} ·
+                <time class="text-nowrap" datetime="{{ item.date | date: '%F' }}">
+                  {{- item.date | date: '%b %-d, %Y' -}}
+                </time>
+                {% if work.collaborator %}
+                  · <span class="d-inline-block text-muted">with {{ work.collaborator | escape }}</span>
+                {% endif %}
+              </p>
+              {% if work.summary %}
+                <p class="writing-talks__summary">{{ work.summary | escape }}</p>
+              {% endif %}
+              {% if work.slides %}
+                <a
+                  class="btn btn-sm z-depth-0"
+                  href="{{ work.slides | relative_url | escape }}"
+                  type="application/pdf"
+                  aria-label="View slides for {{ work.title | escape }} (PDF)"
+                  >View slides</a
+                >
+              {% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+      </section>
+    {% endif %}
+
     <hr class="section-divider">
 
     <!-- Education -->
@@ -92,7 +129,7 @@ layout: default
     {% if page.announcements and page.announcements.enabled %}
       <hr class="section-divider">
 
-      <h2 class="mt-3">News</h2>
+      <h2 id="news" class="mt-3">News</h2>
       {% include news.liquid limit=true %}
     {% endif %}
 

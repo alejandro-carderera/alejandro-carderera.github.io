@@ -35,10 +35,6 @@
       {% if exp.summary != '' and exp.summary != null %}
         <p class="experience-summary mb-0">{{ exp.summary }}</p>
       {% endif %}
-      {% assign role_link = page.experience_links[exp.company] %}
-      {% if role_link %}
-        <a class="d-inline-block mt-1" href="{{ role_link.url | escape }}">{{ role_link.label | escape }}</a>
-      {% endif %}
     </div>
   {% endfor %}
 </div>
